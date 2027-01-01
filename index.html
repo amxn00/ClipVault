@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="ClipVault — a calm home for everything worth saving.">
+  <title>ClipVault — Save what matters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">▥</span>clipvault</a>
+    <div class="workspace"><span class="avatar">A</span><span><b>Personal space</b><small>Saved on this device</small></span></div>
+    <p class="side-label">WORKSPACE</p>
+    <nav class="main-nav" aria-label="Library views">
+      <button class="nav-item active" data-view="all">▦ All resources <span id="allCount">0</span></button>
+      <button class="nav-item" data-view="favorites">♡ Favorites</button>
+      <button class="nav-item" data-view="recent">◷ Recently added</button>
+    </nav>
+    <div class="side-heading"><span class="side-label">COLLECTIONS</span><button class="icon-button" id="addCollection" aria-label="Add collection">＋</button></div>
+    <div id="collectionList" class="collection-list"></div>
+    <div class="sidebar-note"><b>✦ Your library, your space</b><p>Saved links stay in this browser.</p></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="icon-button mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbTitle">All resources</strong></div><button class="shortcut" id="shortcutHint">Ctrl / ⌘ K <span>Search</span></button></header>
+    <section class="content">
+      <div class="welcome-row"><div><p class="eyebrow">YOUR PERSONAL KNOWLEDGE SPACE</p><h1 id="pageTitle">All resources<span>.</span></h1><p class="subtitle" id="pageSubtitle">A home for the things you don't want to forget.</p></div><button class="primary-button" id="openAdd">＋ Save a resource</button></div>
+      <div class="stats-row">
+        <article class="stat-card"><label>TOTAL SAVED</label><strong id="totalStat">00</strong><small>Across your library</small></article>
+        <article class="stat-card"><label>COLLECTIONS</label><strong id="collectionStat">04</strong><small>Curated your way</small></article>
+        <article class="stat-card"><label>FAVORITES</label><strong id="favoriteStat">00</strong><small>The really good stuff</small></article>
+        <article class="stat-card highlight"><label>YOUR MOMENTUM</label><strong id="momentumStat">0</strong><small>Saved this week</small></article>
+      </div>
+      <div class="toolbar"><div class="filter-tabs" id="filterTabs"><button class="filter-tab active" data-filter="all">Everything</button><button class="filter-tab" data-filter="article">Articles</button><button class="filter-tab" data-filter="video">Videos</button><button class="filter-tab" data-filter="tool">Tools</button><button class="filter-tab" data-filter="course">Courses</button><button class="filter-tab" data-filter="other">Other</button></div><div class="toolbar-tools"><input id="searchInput" type="search" placeholder="Search your library..." aria-label="Search resources"><label class="sort-label">Sort <select id="sortSelect"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="az">Title A–Z</option></select></label></div></div>
+      <div class="section-heading"><div><h2 id="sectionTitle">Your library</h2><span id="resultCount">0 resources</span></div><div class="view-toggle"><button class="view-button active" data-layout="grid" aria-label="Grid view" aria-pressed="true">▦</button><button class="view-button" data-layout="list" aria-label="List view" aria-pressed="false">☷</button></div></div>
+      <div class="resource-grid" id="resourceGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>✳</div><h3>Nothing here. Yet.</h3><p>Save a link that inspires you, teaches you something, or makes you curious.</p><button class="primary-button" id="emptyAdd">Save your first resource</button></div>
+      <footer>Made for curious minds. <span>CLIPVAULT · YOUR SECOND BRAIN</span></footer>
+    </section>
+  </main>
+</div>
+<div class="overlay hidden" id="addModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="modal-close" data-close="addModal" aria-label="Close dialog">×</button><p class="eyebrow">ADD TO YOUR LIBRARY</p><h2 id="modalTitle">Save something worth keeping<span>.</span></h2><p class="modal-copy">Drop in a link and give your future self a little context.</p>
+<form id="resourceForm"><label for="resourceUrl">URL *</label><input id="resourceUrl" type="url" placeholder="https://example.com/article" required><div class="form-row"><div><label for="resourceTitle">Title *</label><input id="resourceTitle" placeholder="What is this about?" required></div><div><label for="resourceType">Type</label><select id="resourceType"><option value="article">Article</option><option value="video">Video</option><option value="tool">Tool</option><option value="course">Course</option><option value="other">Other</option></select></div></div><label for="resourceDescription">A note for later</label><textarea id="resourceDescription" rows="3" placeholder="Why did you save this?"></textarea><div class="form-row"><div><label for="resourceCollection">Collection</label><select id="resourceCollection"></select></div><div><label for="resourceTags">Tags <small>(comma separated)</small></label><input id="resourceTags" placeholder="design, inspiration"></div></div><div class="modal-actions"><button type="button" class="secondary-button" data-close="addModal">Cancel</button><button class="primary-button" type="submit">Save resource ↗</button></div></form></div></div>
+<div class="overlay hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal"><button class="modal-close" data-close="detailModal" aria-label="Close dialog">×</button><div id="detailContent"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
